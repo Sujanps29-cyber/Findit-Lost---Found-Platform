@@ -33,7 +33,7 @@ const getCookieOptions = (maxAgeMs) => {
   return {
     httpOnly: true,
     secure: isProd,
-    sameSite: isProd ? 'strict' : 'lax',
+    sameSite: isProd ? 'none' : 'lax',
     maxAge: maxAgeMs,
     path: '/',
   };
@@ -51,7 +51,7 @@ const clearAuthCookies = (res) => {
   const baseOpts = {
     httpOnly: true,
     secure: isProd,
-    sameSite: isProd ? 'strict' : 'lax',
+    sameSite: isProd ? 'none' : 'lax',
     path: '/',
   };
   res.clearCookie('findit_access_token', baseOpts);

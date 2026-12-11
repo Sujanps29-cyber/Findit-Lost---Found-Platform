@@ -21,35 +21,35 @@ export const ConfirmDialog = ({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={onCancel}
-            className="fixed inset-0 bg-slate-950/75 backdrop-blur-sm"
+            className="fixed inset-0 bg-black/75 backdrop-blur-sm"
           />
           <motion.div
             initial={{ opacity: 0, scale: 0.96, y: 8 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.96, y: 8 }}
             transition={{ duration: 0.18 }}
-            className="relative z-10 w-full max-w-md rounded-2xl surface-card p-6"
+            className="relative z-10 w-full max-w-md rounded-2xl surface-card p-6 shadow-elevated"
           >
             <div className="flex items-start justify-between gap-4">
               <div className="flex items-start gap-3">
                 <div
                   className={`mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border ${
                     variant === 'danger'
-                      ? 'bg-rose-500/10 border-rose-500/25 text-rose-400'
-                      : 'bg-blue-500/10 border-blue-500/25 text-blue-400'
+                      ? 'bg-rose-500/12 border-rose-500/30 text-rose-300'
+                      : 'bg-sky-500/12 border-sky-400/30 text-sky-300'
                   }`}
                 >
                   <AlertTriangle className="h-5 w-5" />
                 </div>
                 <div>
-                  <h3 className="text-base font-semibold text-slate-100">{title}</h3>
-                  <p className="mt-1.5 text-sm text-slate-400 leading-relaxed">{message}</p>
+                  <h3 className="text-base font-semibold text-[#F5F5F7]">{title}</h3>
+                  <p className="mt-1.5 text-sm text-[#9A9AA8] leading-relaxed">{message}</p>
                 </div>
               </div>
               <button
                 type="button"
                 onClick={onCancel}
-                className="rounded-lg p-1 text-slate-400 hover:bg-slate-800 hover:text-slate-200"
+                className="rounded-lg p-1 text-[#777786] hover:bg-white/[0.06] hover:text-[#F5F5F7]"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -62,11 +62,11 @@ export const ConfirmDialog = ({
                 type="button"
                 onClick={onConfirm}
                 disabled={loading}
-                className={`inline-flex items-center justify-center rounded-xl px-4 py-2.5 text-sm font-semibold text-white transition-all disabled:opacity-50 ${
+                className={
                   variant === 'danger'
-                    ? 'bg-rose-600 hover:bg-rose-500'
-                    : 'bg-blue-600 hover:bg-blue-500'
-                }`}
+                    ? 'btn-danger'
+                    : 'btn-primary'
+                }
               >
                 {loading ? 'Processing...' : confirmLabel}
               </button>

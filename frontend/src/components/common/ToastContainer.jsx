@@ -23,10 +23,10 @@ export const ToastContainer = () => {
               <div
                 className={`mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border ${
                   isError
-                    ? 'bg-rose-500/10 border-rose-500/25 text-rose-400'
+                    ? 'bg-rose-500/12 border-rose-500/30 text-rose-300'
                     : isSuccess
-                    ? 'bg-emerald-500/10 border-emerald-500/25 text-emerald-400'
-                    : 'bg-blue-500/10 border-blue-500/25 text-blue-400'
+                    ? 'bg-emerald-500/12 border-emerald-400/30 text-emerald-300'
+                    : 'bg-sky-500/12 border-sky-400/30 text-sky-300'
                 }`}
               >
                 {isError ? (
@@ -39,16 +39,16 @@ export const ToastContainer = () => {
               </div>
               <div className="min-w-0 flex-1">
                 {toast.title && (
-                  <p className="text-xs font-semibold text-slate-100 truncate">{toast.title}</p>
+                  <p className="text-xs font-semibold text-[#F5F5F7] truncate">{toast.title}</p>
                 )}
                 {toast.message && (
-                  <p className="mt-0.5 text-xs text-slate-400 line-clamp-2">{toast.message}</p>
+                  <p className="mt-0.5 text-xs text-[#9A9AA8] line-clamp-2">{toast.message}</p>
                 )}
               </div>
               <button
                 type="button"
                 onClick={() => dismissToast(toast.id)}
-                className="rounded p-1 text-slate-500 hover:bg-slate-800 hover:text-slate-200"
+                className="rounded p-1 text-[#777786] hover:bg-white/[0.06] hover:text-[#F5F5F7]"
               >
                 <X className="h-3.5 w-3.5" />
               </button>

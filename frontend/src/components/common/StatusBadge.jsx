@@ -12,11 +12,11 @@ export const StatusBadge = ({ value, kind = 'item' }) => {
       ? CLAIM_STATUS_STYLES
       : ITEM_STATUS_STYLES;
 
-  const style = map[value] || 'bg-slate-800 text-slate-300 border-slate-700';
+  const style = map[value] || 'bg-white/[0.06] text-[#9A9AA8] border-white/12';
 
   return (
     <span
-      className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-[11px] font-semibold tracking-wide ${style}`}
+      className={`inline-flex items-center rounded-full border px-2.5 py-0.5 font-mono text-[10px] font-semibold tracking-wide ${style}`}
     >
       {value}
     </span>

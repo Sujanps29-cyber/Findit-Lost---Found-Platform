@@ -179,14 +179,14 @@ export default function ItemDetails() {
 
   return (
     <div className="min-h-screen flex flex-col">
-      <AmbientBackground />
+      <AmbientBackground variant="dashboard" />
       <Navbar />
 
       <main className="flex-1 mx-auto w-full max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
         <div className="mb-6">
           <Link
             to="/explore"
-            className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-400 hover:text-slate-200"
+            className="inline-flex items-center gap-1.5 text-xs font-medium text-[#9A9AA8] hover:text-[#F5F5F7]"
           >
             <ArrowLeft className="h-4 w-4" />
             Back to Explore Items
@@ -194,14 +194,14 @@ export default function ItemDetails() {
         </div>
 
         {loading ? (
-          <div className="surface-card rounded-2xl p-12 text-center text-sm text-slate-400">
+          <div className="surface-card rounded-2xl p-12 text-center text-sm text-[#9A9AA8]">
             Loading item details...
           </div>
         ) : error || !item ? (
           <div className="surface-card rounded-2xl p-12 text-center">
             <AlertCircle className="h-10 w-10 text-rose-400 mx-auto mb-3" />
-            <h2 className="text-lg font-semibold text-slate-100">Item Unavailable</h2>
-            <p className="mt-1 text-sm text-slate-400">{error || 'Report could not be found.'}</p>
+            <h2 className="text-lg font-semibold text-[#F5F5F7]">Item Unavailable</h2>
+            <p className="mt-1 text-sm text-[#9A9AA8]">{error || 'Report could not be found.'}</p>
             <Link to="/explore" className="btn-secondary mt-5 text-xs">
               Browse Reports
             </Link>
@@ -211,7 +211,7 @@ export default function ItemDetails() {
             {/* Left Image & Meta */}
             <div className="lg:col-span-5 space-y-5">
               <div className="surface-card rounded-2xl overflow-hidden">
-                <div className="aspect-[4/3] w-full bg-[#0A101D] flex items-center justify-center">
+                <div className="aspect-[4/3] w-full bg-[#0A0B10] flex items-center justify-center">
                   {resolveMediaUrl(item.image?.url) ? (
                     <img
                       src={resolveMediaUrl(item.image.url)}
@@ -219,9 +219,9 @@ export default function ItemDetails() {
                       className="h-full w-full object-cover"
                     />
                   ) : (
-                    <div className="flex flex-col items-center gap-2 text-slate-600">
+                    <div className="flex flex-col items-center gap-2 text-[#777786]">
                       <Package className="h-12 w-12" strokeWidth={1.5} />
-                      <span className="text-xs uppercase tracking-wider text-slate-500">
+                      <span className="font-mono text-xs uppercase tracking-wider">
                         No image uploaded
                       </span>
                     </div>
@@ -230,24 +230,24 @@ export default function ItemDetails() {
               </div>
 
               <div className="surface-card rounded-2xl p-5 space-y-3 text-xs">
-                <div className="flex items-center justify-between text-slate-400">
+                <div className="flex items-center justify-between text-[#9A9AA8]">
                   <span>Reference ID</span>
-                  <span className="font-mono font-semibold text-slate-200">{item.itemId}</span>
+                  <span className="font-mono font-semibold text-[#F5F5F7]">{item.itemId}</span>
                 </div>
-                <div className="flex items-center justify-between text-slate-400">
+                <div className="flex items-center justify-between text-[#9A9AA8]">
                   <span>Reported By</span>
-                  <span className="font-medium text-slate-200">
+                  <span className="font-medium text-[#F5F5F7]">
                     {item.reportedBy?.name || 'Community Member'}
                   </span>
                 </div>
-                <div className="flex items-center justify-between text-slate-400">
+                <div className="flex items-center justify-between text-[#9A9AA8]">
                   <span>Submitted Claims</span>
-                  <span className="font-medium text-slate-200">{claimsCount}</span>
+                  <span className="font-mono font-medium text-[#F5F5F7]">{claimsCount}</span>
                 </div>
                 {item.custodyStatus && (
-                  <div className="flex items-center justify-between text-slate-400">
+                  <div className="flex items-center justify-between text-[#9A9AA8]">
                     <span>Current Custody</span>
-                    <span className="font-medium text-blue-300">{item.custodyStatus}</span>
+                    <span className="font-medium text-sky-300">{item.custodyStatus}</span>
                   </div>
                 )}
               </div>
@@ -259,38 +259,38 @@ export default function ItemDetails() {
                 <div className="flex flex-wrap items-center gap-2 mb-3">
                   <StatusBadge value={item.reportType} kind="type" />
                   <StatusBadge value={item.status} kind="item" />
-                  <span className="inline-flex items-center gap-1 rounded-full border border-slate-700/80 bg-slate-900 px-2.5 py-0.5 text-[11px] text-slate-300">
-                    <Tag className="h-3 w-3 text-blue-400" />
+                  <span className="inline-flex items-center gap-1 rounded-full border border-white/12 bg-white/[0.04] px-2.5 py-0.5 text-[11px] text-[#F5F5F7]">
+                    <Tag className="h-3 w-3 text-sky-400" />
                     {item.category}
                   </span>
                 </div>
 
-                <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-50">
+                <h1 className="font-display text-2xl sm:text-3xl font-medium tracking-tight text-[#F5F5F7]">
                   {item.title}
                 </h1>
 
-                <div className="mt-4 grid grid-cols-1 sm:grid-cols-3 gap-3 rounded-xl border border-slate-800/80 bg-[#0A101D] p-4 text-xs">
+                <div className="mt-4 grid grid-cols-1 sm:grid-cols-3 gap-3 rounded-xl border border-white/[0.08] bg-[#070709]/65 p-4 text-xs">
                   <div className="flex items-center gap-2.5">
-                    <MapPin className="h-4 w-4 text-blue-400 shrink-0" />
+                    <MapPin className="h-4 w-4 text-sky-400 shrink-0" />
                     <div>
-                      <p className="text-slate-500">Location</p>
-                      <p className="font-medium text-slate-200">{item.location}</p>
+                      <p className="text-[#777786]">Location</p>
+                      <p className="font-medium text-[#F5F5F7]">{item.location}</p>
                     </div>
                   </div>
                   <div className="flex items-center gap-2.5">
-                    <Calendar className="h-4 w-4 text-blue-400 shrink-0" />
+                    <Calendar className="h-4 w-4 text-[#D4A853] shrink-0" />
                     <div>
-                      <p className="text-slate-500">
+                      <p className="text-[#777786]">
                         {item.reportType === 'LOST' ? 'Date Lost' : 'Date Found'}
                       </p>
-                      <p className="font-medium text-slate-200">{formatDate(item.eventDate)}</p>
+                      <p className="font-medium text-[#F5F5F7]">{formatDate(item.eventDate)}</p>
                     </div>
                   </div>
                   <div className="flex items-center gap-2.5">
-                    <Clock className="h-4 w-4 text-blue-400 shrink-0" />
+                    <Clock className="h-4 w-4 text-violet-400 shrink-0" />
                     <div>
-                      <p className="text-slate-500">Approximate Time</p>
-                      <p className="font-medium text-slate-200">
+                      <p className="text-[#777786]">Approximate Time</p>
+                      <p className="font-medium text-[#F5F5F7]">
                         {item.approximateTime || 'Not specified'}
                       </p>
                     </div>
@@ -298,22 +298,22 @@ export default function ItemDetails() {
                 </div>
 
                 <div className="mt-6">
-                  <h2 className="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">
+                  <h2 className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[#777786] mb-2">
                     Description
                   </h2>
-                  <p className="text-sm text-slate-200 leading-relaxed whitespace-pre-line">
+                  <p className="text-sm text-[#F5F5F7]/90 leading-relaxed whitespace-pre-line">
                     {item.description}
                   </p>
                 </div>
 
                 {/* Identifying Details */}
                 <div className="mt-6">
-                  <h2 className="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">
+                  <h2 className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[#777786] mb-2">
                     Identifying Information
                   </h2>
                   {item.identifyingDetailsProtected ? (
-                    <div className="flex items-start gap-3 rounded-xl border border-blue-500/20 bg-blue-500/[0.06] p-4 text-xs text-slate-300">
-                      <Lock className="h-4 w-4 text-blue-400 shrink-0 mt-0.5" />
+                    <div className="flex items-start gap-3 rounded-xl border border-sky-400/25 bg-sky-500/[0.07] p-4 text-xs text-sky-100/90">
+                      <Lock className="h-4 w-4 text-sky-400 shrink-0 mt-0.5" />
                       <span>
                         Distinguishing details for found items are kept confidential on the server
                         to prevent fraudulent ownership claims. Submit a claim with your own
@@ -321,14 +321,14 @@ export default function ItemDetails() {
                       </span>
                     </div>
                   ) : (
-                    <p className="text-sm text-slate-300 rounded-xl border border-slate-800 bg-[#0A101D] p-4">
+                    <p className="text-sm text-[#F5F5F7]/90 rounded-xl border border-white/[0.08] bg-[#070709]/65 p-4">
                       {item.identifyingDetails || 'No additional identifying details recorded.'}
                     </p>
                   )}
                 </div>
 
                 {/* Action Bar */}
-                <div className="mt-7 pt-5 border-t border-slate-800/80 flex flex-wrap items-center gap-3">
+                <div className="mt-7 pt-5 border-t border-white/[0.08] flex flex-wrap items-center gap-3">
                   {!item.isOwner && (
                     <>
                       {!isAuthenticated ? (
@@ -338,7 +338,7 @@ export default function ItemDetails() {
                         </Link>
                       ) : myExistingClaim ? (
                         <Link to="/my-claims" className="btn-secondary text-xs">
-                          <FileCheck2 className="h-4 w-4 text-blue-400" />
+                          <FileCheck2 className="h-4 w-4 text-sky-400" />
                           Claim Submitted ({myExistingClaim.status}) — Track Status
                         </Link>
                       ) : canClaim ? (
@@ -351,7 +351,7 @@ export default function ItemDetails() {
                           Submit Ownership Claim
                         </button>
                       ) : (
-                        <span className="text-xs text-slate-400">
+                        <span className="text-xs text-[#9A9AA8]">
                           Claims are closed because this item is {item.status}.
                         </span>
                       )}
@@ -365,7 +365,7 @@ export default function ItemDetails() {
                           type="button"
                           onClick={handleMarkRecovered}
                           disabled={actionLoading}
-                          className="btn-primary !bg-emerald-600 hover:!bg-emerald-500 text-xs"
+                          className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-400/35 bg-emerald-500/15 px-3.5 py-2 text-xs font-semibold text-emerald-200 hover:bg-emerald-500/25"
                         >
                           <CheckCircle2 className="h-4 w-4" />
                           Mark as Recovered
@@ -382,7 +382,7 @@ export default function ItemDetails() {
                       <button
                         type="button"
                         onClick={() => setDeleteDialogOpen(true)}
-                        className="inline-flex items-center gap-1.5 rounded-xl border border-rose-500/30 bg-rose-500/10 px-3.5 py-2 text-xs font-semibold text-rose-300 hover:bg-rose-500/20"
+                        className="btn-danger !py-2 !px-3.5 text-xs"
                       >
                         <Trash2 className="h-4 w-4" />
                         Delete
@@ -406,34 +406,36 @@ export default function ItemDetails() {
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
           <div
             onClick={() => setClaimModalOpen(false)}
-            className="fixed inset-0 bg-slate-950/80 backdrop-blur-sm"
+            className="fixed inset-0 bg-black/75 backdrop-blur-sm"
           />
-          <div className="relative z-10 w-full max-w-xl rounded-2xl surface-card p-6 sm:p-7 max-h-[90vh] overflow-y-auto">
+          <div className="relative z-10 w-full max-w-xl rounded-2xl surface-card p-6 sm:p-7 max-h-[90vh] overflow-y-auto shadow-elevated">
             <div className="flex items-center justify-between mb-4">
               <div>
-                <h2 className="text-lg font-bold text-slate-50">Submit Ownership Claim</h2>
-                <p className="text-xs text-slate-400">
-                  Provide specific proof for <span className="text-slate-200">{item?.title}</span>
+                <h2 className="font-display text-xl font-medium text-[#F5F5F7]">
+                  Submit Ownership Claim
+                </h2>
+                <p className="text-xs text-[#9A9AA8]">
+                  Provide specific proof for <span className="text-[#F5F5F7]">{item?.title}</span>
                 </p>
               </div>
               <button
                 type="button"
                 onClick={() => setClaimModalOpen(false)}
-                className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-800"
+                className="rounded-lg p-1.5 text-[#777786] hover:bg-white/[0.06] hover:text-[#F5F5F7]"
               >
                 <X className="h-4 w-4" />
               </button>
             </div>
 
             {claimError && (
-              <div className="mb-4 rounded-xl border border-rose-500/30 bg-rose-500/10 px-3.5 py-2.5 text-xs text-rose-300">
+              <div className="mb-4 rounded-xl border border-rose-500/40 bg-rose-500/10 px-3.5 py-2.5 text-xs text-rose-200">
                 {claimError}
               </div>
             )}
 
             <form onSubmit={handleSubmitClaim} className="space-y-4">
               <div>
-                <label className="block text-xs font-medium text-slate-300 mb-1.5">
+                <label className="block text-xs font-medium text-[#9A9AA8] mb-1.5">
                   Explanation of Ownership *
                 </label>
                 <textarea
@@ -448,7 +450,7 @@ export default function ItemDetails() {
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-slate-300 mb-1.5">
+                <label className="block text-xs font-medium text-[#9A9AA8] mb-1.5">
                   Distinguishing Characteristics *
                 </label>
                 <textarea
@@ -465,7 +467,7 @@ export default function ItemDetails() {
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-slate-300 mb-1.5">
+                <label className="block text-xs font-medium text-[#9A9AA8] mb-1.5">
                   Additional Verification Information (Optional)
                 </label>
                 <input
@@ -480,11 +482,11 @@ export default function ItemDetails() {
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-slate-300 mb-1.5">
+                <label className="block text-xs font-medium text-[#9A9AA8] mb-1.5">
                   Supporting Evidence Image (Optional)
                 </label>
-                <label className="flex cursor-pointer items-center gap-3 rounded-xl border border-dashed border-slate-700 bg-[#0B1120] px-4 py-3 text-xs text-slate-300 hover:border-blue-500/40">
-                  <UploadCloud className="h-4 w-4 text-blue-400 shrink-0" />
+                <label className="flex cursor-pointer items-center gap-3 rounded-xl border border-dashed border-white/15 bg-[#0B0C11] px-4 py-3 text-xs text-[#9A9AA8] hover:border-sky-400/45">
+                  <UploadCloud className="h-4 w-4 text-sky-400 shrink-0" />
                   <span className="truncate">
                     {evidenceFile
                       ? evidenceFile.name
@@ -521,15 +523,17 @@ export default function ItemDetails() {
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
           <div
             onClick={() => setEditModalOpen(false)}
-            className="fixed inset-0 bg-slate-950/80 backdrop-blur-sm"
+            className="fixed inset-0 bg-black/75 backdrop-blur-sm"
           />
-          <div className="relative z-10 w-full max-w-3xl rounded-2xl surface-card p-6 sm:p-7 max-h-[90vh] overflow-y-auto">
+          <div className="relative z-10 w-full max-w-3xl rounded-2xl surface-card p-6 sm:p-7 max-h-[90vh] overflow-y-auto shadow-elevated">
             <div className="flex items-center justify-between mb-5">
-              <h2 className="text-lg font-bold text-slate-50">Edit Report ({item.itemId})</h2>
+              <h2 className="font-display text-xl font-medium text-[#F5F5F7]">
+                Edit Report ({item.itemId})
+              </h2>
               <button
                 type="button"
                 onClick={() => setEditModalOpen(false)}
-                className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-800"
+                className="rounded-lg p-1.5 text-[#777786] hover:bg-white/[0.06] hover:text-[#F5F5F7]"
               >
                 <X className="h-4 w-4" />
               </button>

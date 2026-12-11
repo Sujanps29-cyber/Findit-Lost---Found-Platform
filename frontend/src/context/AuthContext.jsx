@@ -7,6 +7,7 @@ const AuthContext = createContext(null);
 export const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [showDashboardReveal, setShowDashboardReveal] = useState(false);
 
   const bootstrapSession = useCallback(async () => {
     try {
@@ -24,8 +25,16 @@ export const AuthProvider = ({ children }) => {
     bootstrapSession();
   }, [bootstrapSession]);
 
-  const login = async (credentials) => {
+  const login = async (credentials, options = { playReveal: true }) => {
     const data = await authService.login(credentials);
+    if (options?.playReveal !== false) {
+      try {
+        sessionStorage.setItem('findit_login_reveal', String(Date.now()));
+      } catch {
+        // Ignore storage restrictions
+      }
+      setShowDashboardReveal(true);
+    }
     setUser(data.user);
     return data.user;
   };
@@ -37,6 +46,12 @@ export const AuthProvider = ({ children }) => {
   };
 
   const logout = async () => {
+    try {
+      sessionStorage.removeItem('findit_login_reveal');
+    } catch {
+      // Ignore storage restrictions
+    }
+    setShowDashboardReveal(false);
     await authService.logout();
     setUser(null);
   };
@@ -47,6 +62,15 @@ export const AuthProvider = ({ children }) => {
     return current;
   };
 
+  const dismissDashboardReveal = useCallback(() => {
+    try {
+      sessionStorage.removeItem('findit_login_reveal');
+    } catch {
+      // Ignore storage restrictions
+    }
+    setShowDashboardReveal(false);
+  }, []);
+
   return (
     <AuthContext.Provider
       value={{
@@ -54,6 +78,8 @@ export const AuthProvider = ({ children }) => {
         loading,
         isAuthenticated: Boolean(user),
         isAdmin: user?.role === 'admin',
+        showDashboardReveal,
+        dismissDashboardReveal,
         login,
         register,
         logout,

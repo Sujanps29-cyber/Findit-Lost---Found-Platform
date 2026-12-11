@@ -1,6 +1,13 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { Search, SlidersHorizontal, RotateCcw, ChevronLeft, ChevronRight, PackageSearch } from 'lucide-react';
+import {
+  Search,
+  SlidersHorizontal,
+  RotateCcw,
+  ChevronLeft,
+  ChevronRight,
+  PackageSearch,
+} from 'lucide-react';
 import { Navbar } from '../components/layout/Navbar';
 import { AmbientBackground } from '../components/common/AmbientBackground';
 import { ItemCard, ItemCardSkeleton } from '../components/items/ItemCard';
@@ -89,19 +96,19 @@ export default function Explore() {
 
   return (
     <div className="min-h-screen flex flex-col">
-      <AmbientBackground />
+      <AmbientBackground variant="dashboard" />
       <Navbar />
 
       <main className="flex-1 mx-auto w-full max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-blue-400">
-              Item Discovery
-            </p>
-            <h1 className="mt-1.5 text-2xl sm:text-3xl font-bold tracking-tight text-slate-50">
+            <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-sky-400">
+              ITEM DISCOVERY
+            </span>
+            <h1 className="mt-1.5 font-serif text-3xl sm:text-5xl font-normal tracking-tight text-[#F5F5F7]">
               Explore Lost &amp; Found Reports
             </h1>
-            <p className="mt-1 text-sm text-slate-400">
+            <p className="mt-1.5 text-sm text-[#9A9AA8]">
               Search live community reports by keyword, category, location, and date.
             </p>
           </div>
@@ -119,7 +126,7 @@ export default function Explore() {
         <section className="surface-card rounded-2xl p-5 mb-8 space-y-4">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-3.5">
             <div className="md:col-span-5 relative">
-              <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-500" />
+              <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#777786]" />
               <input
                 type="text"
                 value={filters.q}
@@ -167,9 +174,9 @@ export default function Explore() {
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-slate-800/70">
+          <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-white/[0.08]">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 text-xs text-slate-400 mr-1">
+              <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#9A9AA8] mr-1">
                 <SlidersHorizontal className="h-3.5 w-3.5" />
                 Type:
               </span>
@@ -184,8 +191,8 @@ export default function Explore() {
                   onClick={() => updateFilter('reportType', opt.value)}
                   className={`rounded-lg px-3 py-1.5 text-xs font-medium transition-colors ${
                     filters.reportType === opt.value
-                      ? 'bg-blue-600/20 text-blue-300 border border-blue-500/30'
-                      : 'bg-slate-900/70 text-slate-400 border border-slate-800 hover:text-slate-200'
+                      ? 'bg-white/[0.1] text-[#F5F5F7] border border-white/20'
+                      : 'bg-[#0E0E13] text-[#9A9AA8] border border-white/10 hover:text-[#F5F5F7]'
                   }`}
                 >
                   {opt.label}
@@ -195,7 +202,7 @@ export default function Explore() {
               <select
                 value={filters.status}
                 onChange={(e) => updateFilter('status', e.target.value)}
-                className="rounded-lg bg-slate-900/80 border border-slate-800 px-2.5 py-1.5 text-xs text-slate-300 focus:outline-none focus:border-blue-500"
+                className="rounded-lg bg-[#0E0E13] border border-white/10 px-2.5 py-1.5 text-xs text-[#F5F5F7] focus:outline-none focus:border-sky-400/60"
               >
                 <option value="">All Statuses</option>
                 <option value="Active">Active</option>
@@ -205,28 +212,28 @@ export default function Explore() {
             </div>
 
             <div className="flex flex-wrap items-center gap-2.5 text-xs">
-              <div className="flex items-center gap-1.5 text-slate-400">
+              <div className="flex items-center gap-1.5 text-[#9A9AA8]">
                 <span>From:</span>
                 <input
                   type="date"
                   value={filters.fromDate}
                   onChange={(e) => updateFilter('fromDate', e.target.value)}
-                  className="rounded-lg bg-slate-900/80 border border-slate-800 px-2.5 py-1 text-xs text-slate-200"
+                  className="rounded-lg bg-[#0E0E13] border border-white/10 px-2.5 py-1 text-xs text-[#F5F5F7]"
                 />
               </div>
-              <div className="flex items-center gap-1.5 text-slate-400">
+              <div className="flex items-center gap-1.5 text-[#9A9AA8]">
                 <span>To:</span>
                 <input
                   type="date"
                   value={filters.toDate}
                   onChange={(e) => updateFilter('toDate', e.target.value)}
-                  className="rounded-lg bg-slate-900/80 border border-slate-800 px-2.5 py-1 text-xs text-slate-200"
+                  className="rounded-lg bg-[#0E0E13] border border-white/10 px-2.5 py-1 text-xs text-[#F5F5F7]"
                 />
               </div>
               <button
                 type="button"
                 onClick={resetFilters}
-                className="inline-flex items-center gap-1 rounded-lg border border-slate-800 bg-slate-900/60 px-2.5 py-1.5 text-xs text-slate-300 hover:text-white"
+                className="inline-flex items-center gap-1 rounded-lg border border-white/10 bg-[#0E0E13] px-2.5 py-1.5 text-xs text-[#9A9AA8] hover:text-[#F5F5F7]"
               >
                 <RotateCcw className="h-3.5 w-3.5" />
                 Reset
@@ -236,10 +243,10 @@ export default function Explore() {
         </section>
 
         {/* Results Meta */}
-        <div className="mb-4 flex items-center justify-between text-xs text-slate-400">
+        <div className="mb-4 flex items-center justify-between font-mono text-xs text-[#9A9AA8]">
           <span>
-            Showing <strong className="text-slate-200">{items.length}</strong> of{' '}
-            <strong className="text-slate-200">{pagination.total}</strong> matching report(s)
+            Showing <strong className="text-[#F5F5F7]">{items.length}</strong> of{' '}
+            <strong className="text-[#F5F5F7]">{pagination.total}</strong> matching report(s)
           </span>
           <span>
             Page {pagination.page} of {pagination.totalPages}
@@ -255,9 +262,9 @@ export default function Explore() {
           </div>
         ) : items.length === 0 ? (
           <div className="surface-card rounded-2xl p-12 text-center">
-            <PackageSearch className="h-10 w-10 text-slate-500 mx-auto mb-3" />
-            <h3 className="text-base font-semibold text-slate-200">No matching items found</h3>
-            <p className="mt-1 text-xs text-slate-400 max-w-md mx-auto">
+            <PackageSearch className="h-10 w-10 text-[#777786] mx-auto mb-3" />
+            <h3 className="text-base font-semibold text-[#F5F5F7]">No matching items found</h3>
+            <p className="mt-1 text-xs text-[#9A9AA8] max-w-md mx-auto">
               Try broadening your search keywords, clearing location/date filters, or switching
               between Lost and Found reports.
             </p>
@@ -285,7 +292,7 @@ export default function Explore() {
               <ChevronLeft className="h-4 w-4" />
               Prev
             </button>
-            <span className="px-3 text-xs text-slate-400">
+            <span className="px-3 font-mono text-xs text-[#9A9AA8]">
               Page {pagination.page} / {pagination.totalPages}
             </span>
             <button

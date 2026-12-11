@@ -103,7 +103,7 @@ export const ItemForm = ({
   return (
     <form onSubmit={handleSubmit} className="space-y-6">
       {error && (
-        <div className="flex items-start gap-2.5 rounded-xl border border-rose-500/30 bg-rose-500/10 px-4 py-3 text-sm text-rose-300">
+        <div className="flex items-start gap-2.5 rounded-xl border border-rose-500/35 bg-rose-500/10 px-4 py-3 text-sm text-rose-200">
           <AlertCircle className="h-4 w-4 mt-0.5 shrink-0" />
           <span>{error}</span>
         </div>
@@ -111,7 +111,7 @@ export const ItemForm = ({
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
         <div>
-          <label className="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">
+          <label className="block font-mono text-[11px] font-semibold uppercase tracking-wider text-[#9A9AA8] mb-2">
             Item Name *
           </label>
           <input
@@ -126,7 +126,7 @@ export const ItemForm = ({
         </div>
 
         <div>
-          <label className="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">
+          <label className="block font-mono text-[11px] font-semibold uppercase tracking-wider text-[#9A9AA8] mb-2">
             Category *
           </label>
           <select
@@ -145,7 +145,7 @@ export const ItemForm = ({
       </div>
 
       <div>
-        <label className="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">
+        <label className="block font-mono text-[11px] font-semibold uppercase tracking-wider text-[#9A9AA8] mb-2">
           Detailed Description *
         </label>
         <textarea
@@ -165,7 +165,7 @@ export const ItemForm = ({
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
         <div className="md:col-span-1">
-          <label className="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">
+          <label className="block font-mono text-[11px] font-semibold uppercase tracking-wider text-[#9A9AA8] mb-2">
             {isLost ? 'Last Seen Location *' : 'Found Location *'}
           </label>
           <input
@@ -180,7 +180,7 @@ export const ItemForm = ({
         </div>
 
         <div>
-          <label className="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">
+          <label className="block font-mono text-[11px] font-semibold uppercase tracking-wider text-[#9A9AA8] mb-2">
             {isLost ? 'Date Lost *' : 'Date Found *'}
           </label>
           <input
@@ -195,7 +195,7 @@ export const ItemForm = ({
         </div>
 
         <div>
-          <label className="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">
+          <label className="block font-mono text-[11px] font-semibold uppercase tracking-wider text-[#9A9AA8] mb-2">
             Approximate Time
           </label>
           <input
@@ -210,12 +210,12 @@ export const ItemForm = ({
       </div>
 
       <div>
-        <div className="flex items-center justify-between mb-2">
-          <label className="block text-xs font-semibold uppercase tracking-wider text-slate-300">
+        <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <label className="block font-mono text-[11px] font-semibold uppercase tracking-wider text-[#9A9AA8]">
             {isLost ? 'Identifying Characteristics' : 'Distinguishing Details (Kept Private)'}
           </label>
           {!isLost && (
-            <span className="inline-flex items-center gap-1 text-[11px] text-blue-400">
+            <span className="inline-flex items-center gap-1 text-[11px] text-sky-400">
               <ShieldAlert className="h-3.5 w-3.5" />
               Hidden from public listings to verify true owners
             </span>
@@ -237,7 +237,7 @@ export const ItemForm = ({
 
       {isLost ? (
         <div>
-          <label className="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">
+          <label className="block font-mono text-[11px] font-semibold uppercase tracking-wider text-[#9A9AA8] mb-2">
             Contact Preferences
           </label>
           <input
@@ -248,13 +248,13 @@ export const ItemForm = ({
             placeholder="e.g., In-platform secure messaging (private phone/email stays hidden)"
             className="input-field"
           />
-          <p className="mt-1.5 text-[11px] text-slate-500">
+          <p className="mt-1.5 text-[11px] text-[#777786]">
             Your email and phone number are never shown publicly on item cards.
           </p>
         </div>
       ) : (
         <div>
-          <label className="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">
+          <label className="block font-mono text-[11px] font-semibold uppercase tracking-wider text-[#9A9AA8] mb-2">
             Current Item Custody Status *
           </label>
           <select
@@ -274,33 +274,33 @@ export const ItemForm = ({
 
       {/* Image Upload */}
       <div>
-        <label className="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">
+        <label className="block font-mono text-[11px] font-semibold uppercase tracking-wider text-[#9A9AA8] mb-2">
           {isLost ? 'Upload Reference Image (Optional)' : 'Upload Item Photograph (Recommended)'}
         </label>
 
         {previewUrl ? (
-          <div className="relative rounded-2xl border border-slate-800 bg-[#0A101D] p-3">
+          <div className="relative rounded-2xl border border-white/10 bg-[#0B0C11] p-3">
             <img
               src={previewUrl}
               alt="Item preview"
-              className="max-h-64 w-full rounded-xl object-contain bg-slate-950/60"
+              className="max-h-64 w-full rounded-xl object-contain bg-[#060609]"
             />
             <button
               type="button"
               onClick={handleClearImage}
-              className="absolute right-5 top-5 flex h-8 w-8 items-center justify-center rounded-full bg-slate-900/90 border border-slate-700 text-slate-200 hover:bg-rose-600 hover:border-rose-500"
+              className="absolute right-5 top-5 flex h-8 w-8 items-center justify-center rounded-full bg-[#141419] border border-white/15 text-[#F5F5F7] hover:bg-rose-600 hover:border-rose-500"
               title="Remove image"
             >
               <X className="h-4 w-4" />
             </button>
           </div>
         ) : (
-          <label className="flex cursor-pointer flex-col items-center justify-center rounded-2xl border border-dashed border-slate-700/80 bg-[#0B1120]/70 px-6 py-8 text-center transition-colors hover:border-blue-500/50 hover:bg-slate-900/60">
-            <UploadCloud className="h-8 w-8 text-blue-400 mb-2" />
-            <span className="text-sm font-medium text-slate-200">
+          <label className="flex cursor-pointer flex-col items-center justify-center rounded-2xl border border-dashed border-white/15 bg-[#0B0C11]/70 px-6 py-8 text-center transition-colors hover:border-sky-400/45 hover:bg-white/[0.03]">
+            <UploadCloud className="h-8 w-8 text-sky-400 mb-2" />
+            <span className="text-sm font-medium text-[#F5F5F7]">
               Click to upload an image
             </span>
-            <span className="mt-1 text-xs text-slate-500">
+            <span className="mt-1 text-xs text-[#777786]">
               JPEG, PNG, or WEBP up to 5 MB
             </span>
             <input
@@ -313,7 +313,7 @@ export const ItemForm = ({
         )}
       </div>
 
-      <div className="flex items-center justify-end gap-3 pt-2 border-t border-slate-800/70">
+      <div className="flex items-center justify-end gap-3 pt-2 border-t border-white/[0.08]">
         <button type="submit" disabled={loading} className="btn-primary px-6 py-3">
           <CheckCircle2 className="h-4 w-4" />
           <span>{loading ? 'Submitting Report...' : submitLabel || 'Submit Report'}</span>

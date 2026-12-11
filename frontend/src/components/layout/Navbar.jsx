@@ -16,12 +16,12 @@ export const Navbar = () => {
   };
 
   const navLinkClass = ({ isActive }) =>
-    `text-sm font-medium transition-colors ${
-      isActive ? 'text-blue-400' : 'text-slate-300 hover:text-white'
+    `text-xs font-medium tracking-wide transition-colors ${
+      isActive ? 'text-[#F5F5F7]' : 'text-[#9A9AA8] hover:text-[#F5F5F7]'
     }`;
 
   return (
-    <header className="sticky top-0 z-30 border-b border-slate-800/75 bg-[#070B14]/85 backdrop-blur-md">
+    <header className="sticky top-0 z-30 border-b border-white/[0.09] bg-[#070709]/85 backdrop-blur-xl">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <BrandLogo />
 
@@ -29,11 +29,17 @@ export const Navbar = () => {
           <NavLink to="/explore" className={navLinkClass}>
             Explore Items
           </NavLink>
-          <a href="/#how-it-works" className="text-sm font-medium text-slate-300 hover:text-white transition-colors">
+          <a
+            href="/#how-it-works"
+            className="text-xs font-medium tracking-wide text-[#9A9AA8] hover:text-[#F5F5F7] transition-colors"
+          >
             How It Works
           </a>
-          <a href="/#trust-safety" className="text-sm font-medium text-slate-300 hover:text-white transition-colors">
-            Trust & Safety
+          <a
+            href="/#trust-safety"
+            className="text-xs font-medium tracking-wide text-[#9A9AA8] hover:text-[#F5F5F7] transition-colors"
+          >
+            Trust &amp; Safety
           </a>
           {isAuthenticated && (
             <NavLink to="/report-lost" className={navLinkClass}>
@@ -56,17 +62,17 @@ export const Navbar = () => {
                 className="btn-secondary !py-2 !px-3.5 text-xs"
               >
                 {isAdmin ? (
-                  <ShieldCheck className="h-4 w-4 text-blue-400" />
+                  <ShieldCheck className="h-4 w-4 text-[#D4A853]" />
                 ) : (
-                  <LayoutDashboard className="h-4 w-4 text-blue-400" />
+                  <LayoutDashboard className="h-4 w-4 text-sky-400" />
                 )}
                 <span>{isAdmin ? 'Admin Console' : 'Dashboard'}</span>
               </Link>
               <button
                 type="button"
                 onClick={handleLogout}
-                title="Log out"
-                className="flex h-9 items-center gap-1.5 rounded-xl border border-slate-800 bg-slate-900/70 px-3 text-xs font-medium text-slate-300 hover:border-slate-700 hover:text-white"
+                title="Sign out"
+                className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-white/12 bg-[#141419]/85 px-3 text-xs font-medium text-[#9A9AA8] transition-colors hover:border-rose-500/35 hover:bg-rose-500/10 hover:text-rose-200"
               >
                 <LogOut className="h-3.5 w-3.5" />
                 <span>{user?.name?.split(' ')[0]}</span>
@@ -87,7 +93,7 @@ export const Navbar = () => {
         <button
           type="button"
           onClick={() => setMobileOpen((o) => !o)}
-          className="md:hidden rounded-xl border border-slate-800 p-2 text-slate-300 hover:text-white"
+          className="md:hidden rounded-lg border border-white/12 bg-[#141419]/85 p-2 text-[#9A9AA8] hover:text-[#F5F5F7]"
           aria-label="Toggle Menu"
         >
           {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
@@ -95,30 +101,30 @@ export const Navbar = () => {
       </div>
 
       {mobileOpen && (
-        <div className="md:hidden border-t border-slate-800/80 bg-[#0A101D] px-4 py-4 space-y-3">
+        <div className="md:hidden border-t border-white/[0.09] bg-[#0B0C11]/95 backdrop-blur-xl px-4 py-4 space-y-3">
           <Link
             to="/explore"
             onClick={() => setMobileOpen(false)}
-            className="block rounded-xl px-3 py-2 text-sm font-medium text-slate-200 hover:bg-slate-800/60"
+            className="block rounded-lg px-3 py-2 text-sm font-medium text-[#F5F5F7] hover:bg-white/[0.06]"
           >
             Explore Items
           </Link>
           <a
             href="/#how-it-works"
             onClick={() => setMobileOpen(false)}
-            className="block rounded-xl px-3 py-2 text-sm font-medium text-slate-200 hover:bg-slate-800/60"
+            className="block rounded-lg px-3 py-2 text-sm font-medium text-[#9A9AA8] hover:bg-white/[0.06]"
           >
             How It Works
           </a>
           <a
             href="/#trust-safety"
             onClick={() => setMobileOpen(false)}
-            className="block rounded-xl px-3 py-2 text-sm font-medium text-slate-200 hover:bg-slate-800/60"
+            className="block rounded-lg px-3 py-2 text-sm font-medium text-[#9A9AA8] hover:bg-white/[0.06]"
           >
-            Trust & Safety
+            Trust &amp; Safety
           </a>
           {isAuthenticated ? (
-            <div className="pt-2 border-t border-slate-800 flex flex-col gap-2">
+            <div className="pt-2 border-t border-white/[0.09] flex flex-col gap-2">
               <Link
                 to={isAdmin ? '/admin' : '/dashboard'}
                 onClick={() => setMobileOpen(false)}
@@ -126,12 +132,12 @@ export const Navbar = () => {
               >
                 {isAdmin ? 'Admin Console' : 'Dashboard'}
               </Link>
-              <button type="button" onClick={handleLogout} className="btn-secondary w-full">
-                Log Out
+              <button type="button" onClick={handleLogout} className="btn-danger w-full">
+                Sign Out
               </button>
             </div>
           ) : (
-            <div className="pt-2 border-t border-slate-800 flex gap-2">
+            <div className="pt-2 border-t border-white/[0.09] flex gap-2">
               <Link to="/login" onClick={() => setMobileOpen(false)} className="btn-secondary flex-1">
                 Sign In
               </Link>

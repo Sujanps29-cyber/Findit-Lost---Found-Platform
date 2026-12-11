@@ -1,8 +1,9 @@
 import { BrowserRouter, Link, Route, Routes } from 'react-router-dom';
 import { MotionConfig } from 'framer-motion';
-import { AuthProvider } from './context/AuthContext';
+import { AuthProvider, useAuth } from './context/AuthContext';
 import { NotificationProvider } from './context/NotificationContext';
 import { ToastContainer } from './components/common/ToastContainer';
+import { HardwareFlipReveal } from './components/common/HardwareFlipReveal';
 import {
   ProtectedRoute,
   AdminRoute,
@@ -23,12 +24,33 @@ import MyClaims from './pages/MyClaims';
 import Notifications from './pages/Notifications';
 import AdminDashboard from './pages/AdminDashboard';
 
+function PostLoginRevealHost() {
+  const { showDashboardReveal, dismissDashboardReveal, isAuthenticated } = useAuth();
+  let pendingFlag = false;
+  if (!showDashboardReveal && isAuthenticated) {
+    try {
+      const ts = Number(sessionStorage.getItem('findit_login_reveal') || '0');
+      if (ts > 0 && Date.now() - ts < 2500) {
+        pendingFlag = true;
+      }
+    } catch {
+      // Ignore storage errors
+    }
+  }
+  return (
+    <HardwareFlipReveal
+      active={Boolean(showDashboardReveal || pendingFlag)}
+      onComplete={dismissDashboardReveal}
+    />
+  );
+}
+
 function NotFoundPage() {
   return (
-    <div className="min-h-screen bg-[#070B14] text-slate-100 flex flex-col items-center justify-center px-4 text-center">
-      <p className="font-mono text-xs uppercase tracking-widest text-blue-400">404</p>
-      <h1 className="mt-2 text-2xl font-bold">Page not found</h1>
-      <p className="mt-2 text-sm text-slate-400">
+    <div className="min-h-screen bg-[#070709] text-[#F5F5F7] flex flex-col items-center justify-center px-4 text-center">
+      <p className="font-mono text-xs uppercase tracking-widest text-sky-400 font-bold">404</p>
+      <h1 className="mt-2 font-serif text-4xl">Page not found</h1>
+      <p className="mt-2 text-sm text-[#9A9AA8]">
         The page you requested does not exist or has been moved.
       </p>
       <Link to="/" className="btn-primary mt-6 text-xs">
@@ -130,6 +152,7 @@ export default function App() {
 
               <Route path="*" element={<NotFoundPage />} />
             </Routes>
+            <PostLoginRevealHost />
             <ToastContainer />
           </BrowserRouter>
         </NotificationProvider>

@@ -58,9 +58,9 @@ export default function ForgotPassword() {
         <BrandLogo />
       </div>
 
-      <div className="w-full max-w-md surface-card rounded-2xl p-7 sm:p-8">
+      <div className="w-full max-w-md surface-card rounded-2xl p-7 sm:p-8 shadow-elevated">
         <div className="flex items-center justify-between mb-4">
-          <h1 className="text-xl font-bold text-slate-50">
+          <h1 className="font-display text-xl font-medium text-[#F5F5F7]">
             {mode === 'request' ? 'Reset your password' : 'Set a new password'}
           </h1>
           <button
@@ -70,27 +70,27 @@ export default function ForgotPassword() {
               setStatusMessage('');
               setMode((m) => (m === 'request' ? 'reset' : 'request'));
             }}
-            className="text-xs text-blue-400 hover:underline"
+            className="text-xs font-medium text-sky-400 hover:underline"
           >
             {mode === 'request' ? 'Have a token?' : 'Request email'}
           </button>
         </div>
 
-        <p className="text-xs text-slate-400 mb-6">
+        <p className="text-xs text-[#9A9AA8] mb-6">
           {mode === 'request'
             ? 'Enter your account email and we will send password reset instructions.'
             : 'Paste your reset token and choose a strong new password.'}
         </p>
 
         {error && (
-          <div className="mb-4 flex items-start gap-2 rounded-xl border border-rose-500/30 bg-rose-500/10 px-3.5 py-3 text-xs text-rose-300">
+          <div className="mb-4 flex items-start gap-2 rounded-xl border border-rose-500/40 bg-rose-500/10 px-3.5 py-3 text-xs text-rose-200">
             <AlertCircle className="h-4 w-4 shrink-0 mt-0.5" />
             <span>{error}</span>
           </div>
         )}
 
         {statusMessage && (
-          <div className="mb-4 flex items-start gap-2 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-3.5 py-3 text-xs text-emerald-300">
+          <div className="mb-4 flex items-start gap-2 rounded-xl border border-emerald-500/35 bg-emerald-500/10 px-3.5 py-3 text-xs text-emerald-200">
             <CheckCircle2 className="h-4 w-4 shrink-0 mt-0.5" />
             <span>{statusMessage}</span>
           </div>
@@ -99,18 +99,18 @@ export default function ForgotPassword() {
         {mode === 'request' ? (
           <form onSubmit={handleRequestReset} className="space-y-4">
             <div>
-              <label className="block text-xs font-medium text-slate-300 mb-1.5">
+              <label className="block text-xs font-medium text-[#9A9AA8] mb-1.5">
                 Email Address
               </label>
               <div className="relative">
-                <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-500" />
+                <Mail className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#777786] z-10" />
                 <input
                   type="email"
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="you@example.com"
-                  className="input-field pl-10"
+                  className="input-field pl-11"
                 />
               </div>
             </div>
@@ -121,7 +121,7 @@ export default function ForgotPassword() {
         ) : (
           <form onSubmit={handleResetPassword} className="space-y-4">
             <div>
-              <label className="block text-xs font-medium text-slate-300 mb-1.5">
+              <label className="block text-xs font-medium text-[#9A9AA8] mb-1.5">
                 Reset Token
               </label>
               <input
@@ -134,18 +134,18 @@ export default function ForgotPassword() {
               />
             </div>
             <div>
-              <label className="block text-xs font-medium text-slate-300 mb-1.5">
+              <label className="block text-xs font-medium text-[#9A9AA8] mb-1.5">
                 New Password
               </label>
               <div className="relative">
-                <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-500" />
+                <Lock className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#777786] z-10" />
                 <input
                   type="password"
                   required
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="Min. 8 chars, upper, lower & number"
-                  className="input-field pl-10"
+                  className="input-field pl-11"
                 />
               </div>
             </div>
@@ -158,7 +158,7 @@ export default function ForgotPassword() {
         <div className="mt-6 text-center">
           <Link
             to="/login"
-            className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-400 hover:text-slate-200"
+            className="inline-flex items-center gap-1.5 text-xs font-medium text-[#9A9AA8] hover:text-[#F5F5F7]"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             Back to Sign In

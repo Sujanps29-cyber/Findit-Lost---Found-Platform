@@ -1,5 +1,7 @@
 import api, { setAccessToken } from './api';
 
+let inFlightRefresh = null;
+
 export const authService = {
   async register(payload) {
     const { data } = await api.post('/auth/register', payload);
@@ -14,9 +16,18 @@ export const authService = {
   },
 
   async refresh() {
-    const { data } = await api.post('/auth/refresh');
-    if (data?.data?.accessToken) setAccessToken(data.data.accessToken);
-    return data.data;
+    if (!inFlightRefresh) {
+      inFlightRefresh = api
+        .post('/auth/refresh')
+        .then(({ data }) => {
+          if (data?.data?.accessToken) setAccessToken(data.data.accessToken);
+          return data.data;
+        })
+        .finally(() => {
+          inFlightRefresh = null;
+        });
+    }
+    return inFlightRefresh;
   },
 
   async logout() {

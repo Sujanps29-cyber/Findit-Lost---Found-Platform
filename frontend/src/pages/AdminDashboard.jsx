@@ -161,12 +161,53 @@ export default function AdminDashboard() {
       title="Administrator Console"
       subtitle="Platform moderation, user management, claim oversight, and immutable audit logs."
     >
+      {/* Signature CrEdEnCe Admin Governance Command Banner */}
+      <div className="command-banner rounded-2xl p-6 mb-6 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+        <div className="space-y-2">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-[#D4A853]/35 bg-[#D4A853]/12 px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-[#D4A853]">
+            <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 shadow-[0_0_8px_#10b981]" />
+            GOVERNANCE · RBAC ENFORCED
+          </span>
+          <h2 className="font-display text-2xl font-medium tracking-tight text-[#F5F5F7]">
+            Platform Moderation &amp; Forensic Audit Control
+          </h2>
+          <p className="text-xs text-[#9A9AA8]">
+            Monitor accounts, resolve disputed ownership claims, and inspect every administrative
+            action in real time.
+          </p>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-4 shrink-0">
+          <div className="rounded-xl border border-white/10 bg-[#070709]/70 px-4 py-3">
+            <p className="font-mono text-[10px] uppercase tracking-wider text-[#777786]">
+              Total Reports
+            </p>
+            <p className="mt-0.5 font-serif text-3xl text-[#F5F5F7]">
+              {stats.totalLost + stats.totalFound}
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={() => setActiveTab('audit')}
+            className="btn-primary text-xs"
+          >
+            <Activity className="h-4 w-4" />
+            Inspect Audit Logs
+          </button>
+        </div>
+      </div>
+
       {/* Top KPI Grid */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-4 mb-6">
-        <StatCard title="Registered Users" value={stats.totalUsers} icon={Users} accent="blue" />
-        <StatCard title="Lost Reports" value={stats.totalLost} icon={AlertCircle} accent="amber" />
+        <StatCard title="Registered Users" value={stats.totalUsers} icon={Users} accent="sky" />
+        <StatCard title="Lost Reports" value={stats.totalLost} icon={AlertCircle} accent="gold" />
         <StatCard title="Found Reports" value={stats.totalFound} icon={PackageCheck} accent="sky" />
-        <StatCard title="Active Claims" value={stats.activeClaims} icon={FileCheck2} accent="blue" />
+        <StatCard
+          title="Active Claims"
+          value={stats.activeClaims}
+          icon={FileCheck2}
+          accent="violet"
+        />
         <StatCard
           title="Recoveries"
           value={stats.completedRecoveries}
@@ -188,10 +229,10 @@ export default function AdminDashboard() {
             key={t.id}
             type="button"
             onClick={() => setActiveTab(t.id)}
-            className={`rounded-xl px-4 py-2 text-xs font-semibold transition-colors ${
+            className={`rounded-lg px-4 py-2 text-xs font-semibold transition-colors ${
               activeTab === t.id
-                ? 'bg-blue-600/20 text-blue-300 border border-blue-500/30'
-                : 'bg-slate-900/70 text-slate-400 border border-slate-800 hover:text-slate-200'
+                ? 'bg-white/[0.1] text-[#F5F5F7] border border-white/20'
+                : 'bg-[#0E0E13] text-[#9A9AA8] border border-white/10 hover:text-[#F5F5F7]'
             }`}
           >
             {t.label}
@@ -200,16 +241,16 @@ export default function AdminDashboard() {
       </div>
 
       {loading ? (
-        <div className="surface-card rounded-2xl p-12 text-center text-sm text-slate-400">
+        <div className="surface-card rounded-2xl p-12 text-center text-sm text-[#9A9AA8]">
           Loading administrator console...
         </div>
       ) : activeTab === 'overview' ? (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
           <div className="lg:col-span-5 surface-card rounded-2xl p-5">
-            <h3 className="text-sm font-semibold text-slate-100 mb-4">Reports by Category</h3>
+            <h3 className="text-sm font-semibold text-[#F5F5F7] mb-4">Reports by Category</h3>
             <div className="space-y-3">
               {(overview?.categoryStats || []).length === 0 ? (
-                <p className="text-xs text-slate-400">No item category data available.</p>
+                <p className="text-xs text-[#9A9AA8]">No item category data available.</p>
               ) : (
                 overview.categoryStats.map((cat) => {
                   const total = Math.max(1, stats.totalLost + stats.totalFound);
@@ -217,14 +258,14 @@ export default function AdminDashboard() {
                   return (
                     <div key={cat.category} className="space-y-1">
                       <div className="flex justify-between text-xs">
-                        <span className="text-slate-300">{cat.category}</span>
-                        <span className="font-mono text-slate-400">
+                        <span className="text-[#F5F5F7]">{cat.category}</span>
+                        <span className="font-mono text-[#9A9AA8]">
                           {cat.count} ({pct}%)
                         </span>
                       </div>
-                      <div className="h-1.5 rounded-full bg-slate-800 overflow-hidden">
+                      <div className="h-1.5 rounded-full bg-white/[0.06] overflow-hidden">
                         <div
-                          className="h-full rounded-full bg-blue-500"
+                          className="h-full rounded-full bg-sky-400"
                           style={{ width: `${pct}%` }}
                         />
                       </div>
@@ -238,27 +279,30 @@ export default function AdminDashboard() {
           <div className="lg:col-span-7 surface-card rounded-2xl p-5">
             <div className="flex items-center justify-between mb-4">
               <div className="flex items-center gap-2">
-                <Activity className="h-4 w-4 text-blue-400" />
-                <h3 className="text-sm font-semibold text-slate-100">Recent Platform Activity</h3>
+                <Activity className="h-4 w-4 text-sky-400" />
+                <h3 className="text-sm font-semibold text-[#F5F5F7]">Recent Platform Activity</h3>
               </div>
               <button
                 type="button"
                 onClick={() => setActiveTab('audit')}
-                className="text-xs text-blue-400 hover:underline"
+                className="text-xs text-sky-400 hover:underline"
               >
                 Full Audit Log
               </button>
             </div>
-            <div className="divide-y divide-slate-800/70">
+            <div className="divide-y divide-white/[0.07]">
               {(overview?.recentActivities || []).map((log) => (
-                <div key={log._id} className="py-2.5 flex items-center justify-between gap-3 text-xs">
+                <div
+                  key={log._id}
+                  className="py-2.5 flex items-center justify-between gap-3 text-xs"
+                >
                   <div className="min-w-0">
-                    <span className="font-mono font-semibold text-blue-300">{log.action}</span>
-                    <p className="text-slate-400 truncate">
+                    <span className="font-mono font-semibold text-[#D4A853]">{log.action}</span>
+                    <p className="text-[#9A9AA8] truncate">
                       {log.actorEmail} &middot; {log.targetType} ({log.targetId || '—'})
                     </p>
                   </div>
-                  <span className="shrink-0 text-[11px] text-slate-500">
+                  <span className="shrink-0 font-mono text-[11px] text-[#777786]">
                     {formatDateTime(log.timestamp)}
                   </span>
                 </div>
@@ -268,9 +312,9 @@ export default function AdminDashboard() {
         </div>
       ) : activeTab === 'users' ? (
         <div className="surface-card rounded-2xl overflow-hidden">
-          <div className="p-4 border-b border-slate-800/80 flex items-center justify-between gap-3">
+          <div className="p-4 border-b border-white/[0.08] flex items-center justify-between gap-3">
             <div className="relative w-full max-w-sm">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-500" />
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-[#777786]" />
               <input
                 type="text"
                 value={userSearch}
@@ -282,7 +326,7 @@ export default function AdminDashboard() {
           </div>
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-[#0A101D] text-slate-400 border-b border-slate-800">
+              <thead className="bg-[#0B0C11] text-[#9A9AA8] border-b border-white/[0.08]">
                 <tr>
                   <th className="px-4 py-3 font-semibold">User</th>
                   <th className="px-4 py-3 font-semibold">Phone</th>
@@ -292,20 +336,20 @@ export default function AdminDashboard() {
                   <th className="px-4 py-3 font-semibold text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-800/60">
+              <tbody className="divide-y divide-white/[0.07]">
                 {users.map((u) => (
-                  <tr key={u.id} className="hover:bg-slate-900/40">
+                  <tr key={u.id} className="hover:bg-white/[0.03]">
                     <td className="px-4 py-3">
-                      <p className="font-semibold text-slate-100">{u.name}</p>
-                      <p className="text-slate-400">{u.email}</p>
+                      <p className="font-semibold text-[#F5F5F7]">{u.name}</p>
+                      <p className="text-[#9A9AA8]">{u.email}</p>
                     </td>
-                    <td className="px-4 py-3 text-slate-300">{u.phone}</td>
+                    <td className="px-4 py-3 text-[#9A9AA8]">{u.phone}</td>
                     <td className="px-4 py-3">
                       <span
-                        className={`rounded-full px-2 py-0.5 text-[11px] font-medium border ${
+                        className={`rounded-full px-2 py-0.5 font-mono text-[10px] font-semibold border ${
                           u.role === 'admin'
-                            ? 'bg-blue-500/15 text-blue-300 border-blue-500/30'
-                            : 'bg-slate-800 text-slate-300 border-slate-700'
+                            ? 'bg-[#D4A853]/12 text-[#D4A853] border-[#D4A853]/35'
+                            : 'bg-white/[0.05] text-[#9A9AA8] border-white/12'
                         }`}
                       >
                         {u.role}
@@ -313,16 +357,16 @@ export default function AdminDashboard() {
                     </td>
                     <td className="px-4 py-3">
                       <span
-                        className={`rounded-full px-2 py-0.5 text-[11px] font-medium border ${
+                        className={`rounded-full px-2 py-0.5 font-mono text-[10px] font-semibold border ${
                           u.accountStatus === 'active'
-                            ? 'bg-emerald-500/10 text-emerald-300 border-emerald-500/25'
-                            : 'bg-rose-500/10 text-rose-300 border-rose-500/25'
+                            ? 'bg-emerald-500/12 text-emerald-300 border-emerald-400/30'
+                            : 'bg-rose-500/12 text-rose-300 border-rose-500/30'
                         }`}
                       >
                         {u.accountStatus}
                       </span>
                     </td>
-                    <td className="px-4 py-3 text-slate-400">{formatDate(u.createdAt)}</td>
+                    <td className="px-4 py-3 text-[#777786]">{formatDate(u.createdAt)}</td>
                     <td className="px-4 py-3 text-right">
                       {u.role !== 'admin' && (
                         <button
@@ -341,8 +385,8 @@ export default function AdminDashboard() {
                           }
                           className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-1 text-[11px] font-medium ${
                             u.accountStatus === 'active'
-                              ? 'border-rose-500/30 bg-rose-500/10 text-rose-300 hover:bg-rose-500/20'
-                              : 'border-emerald-500/30 bg-emerald-500/10 text-emerald-300 hover:bg-emerald-500/20'
+                              ? 'border-rose-500/30 bg-rose-500/12 text-rose-200 hover:bg-rose-500/20'
+                              : 'border-emerald-400/30 bg-emerald-500/12 text-emerald-200 hover:bg-emerald-500/20'
                           }`}
                         >
                           {u.accountStatus === 'active' ? (
@@ -365,9 +409,9 @@ export default function AdminDashboard() {
         </div>
       ) : activeTab === 'items' ? (
         <div className="surface-card rounded-2xl overflow-hidden">
-          <div className="p-4 border-b border-slate-800/80 flex flex-wrap items-center gap-3">
+          <div className="p-4 border-b border-white/[0.08] flex flex-wrap items-center gap-3">
             <div className="relative flex-1 min-w-[220px] max-w-sm">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-500" />
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-[#777786]" />
               <input
                 type="text"
                 value={itemSearch}
@@ -379,7 +423,7 @@ export default function AdminDashboard() {
             <select
               value={itemStatusFilter}
               onChange={(e) => setItemStatusFilter(e.target.value)}
-              className="rounded-xl bg-[#0B1120] border border-slate-800 px-3 py-2 text-xs text-slate-200"
+              className="rounded-lg bg-[#0E0E13] border border-white/10 px-3 py-2 text-xs text-[#F5F5F7]"
             >
               <option value="">All Statuses</option>
               <option value="Active">Active</option>
@@ -392,7 +436,7 @@ export default function AdminDashboard() {
 
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-[#0A101D] text-slate-400 border-b border-slate-800">
+              <thead className="bg-[#0B0C11] text-[#9A9AA8] border-b border-white/[0.08]">
                 <tr>
                   <th className="px-4 py-3 font-semibold">Item</th>
                   <th className="px-4 py-3 font-semibold">Type</th>
@@ -401,26 +445,26 @@ export default function AdminDashboard() {
                   <th className="px-4 py-3 font-semibold text-right">Moderation</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-800/60">
+              <tbody className="divide-y divide-white/[0.07]">
                 {items.map((item) => (
-                  <tr key={item._id} className="hover:bg-slate-900/40">
+                  <tr key={item._id} className="hover:bg-white/[0.03]">
                     <td className="px-4 py-3">
                       <Link
                         to={`/items/${item._id}`}
-                        className="font-semibold text-slate-100 hover:text-blue-400"
+                        className="font-semibold text-[#F5F5F7] hover:text-sky-300"
                       >
                         {item.title}
                       </Link>
-                      <p className="text-slate-400 font-mono text-[11px]">
+                      <p className="text-[#777786] font-mono text-[11px]">
                         {item.itemId} &middot; {item.location}
                       </p>
                     </td>
                     <td className="px-4 py-3">
                       <StatusBadge value={item.reportType} kind="type" />
                     </td>
-                    <td className="px-4 py-3 text-slate-300">
+                    <td className="px-4 py-3 text-[#F5F5F7]">
                       {item.reportedBy?.name}
-                      <p className="text-[11px] text-slate-500">{item.reportedBy?.email}</p>
+                      <p className="text-[11px] text-[#777786]">{item.reportedBy?.email}</p>
                     </td>
                     <td className="px-4 py-3">
                       <StatusBadge value={item.status} kind="item" />
@@ -438,7 +482,7 @@ export default function AdminDashboard() {
                               message: `Set "${item.title}" to Active?`,
                             })
                           }
-                          className="rounded-lg border border-blue-500/30 bg-blue-500/10 px-2.5 py-1 text-[11px] text-blue-300 hover:bg-blue-500/20"
+                          className="rounded-lg border border-sky-400/30 bg-sky-500/12 px-2.5 py-1 text-[11px] text-sky-300 hover:bg-sky-500/20"
                         >
                           Approve
                         </button>
@@ -456,7 +500,7 @@ export default function AdminDashboard() {
                               message: `Hide "${item.title}" from public discovery as Rejected?`,
                             })
                           }
-                          className="inline-flex items-center gap-1 rounded-lg border border-amber-500/30 bg-amber-500/10 px-2.5 py-1 text-[11px] text-amber-300 hover:bg-amber-500/20"
+                          className="inline-flex items-center gap-1 rounded-lg border border-[#D4A853]/35 bg-[#D4A853]/12 px-2.5 py-1 text-[11px] text-[#D4A853] hover:bg-[#D4A853]/20"
                         >
                           <ShieldAlert className="h-3 w-3" /> Reject
                         </button>
@@ -471,7 +515,7 @@ export default function AdminDashboard() {
                             message: `Permanently delete "${item.title}" (${item.itemId})?`,
                           })
                         }
-                        className="inline-flex items-center gap-1 rounded-lg border border-rose-500/30 bg-rose-500/10 px-2.5 py-1 text-[11px] text-rose-300 hover:bg-rose-500/20"
+                        className="inline-flex items-center gap-1 rounded-lg border border-rose-500/30 bg-rose-500/12 px-2.5 py-1 text-[11px] text-rose-200 hover:bg-rose-500/20"
                       >
                         <Trash2 className="h-3 w-3" /> Remove
                       </button>
@@ -484,11 +528,11 @@ export default function AdminDashboard() {
         </div>
       ) : activeTab === 'claims' ? (
         <div className="surface-card rounded-2xl overflow-hidden">
-          <div className="p-4 border-b border-slate-800/80 flex items-center justify-between">
+          <div className="p-4 border-b border-white/[0.08] flex items-center justify-between">
             <select
               value={claimStatusFilter}
               onChange={(e) => setClaimStatusFilter(e.target.value)}
-              className="rounded-xl bg-[#0B1120] border border-slate-800 px-3 py-2 text-xs text-slate-200"
+              className="rounded-lg bg-[#0E0E13] border border-white/10 px-3 py-2 text-xs text-[#F5F5F7]"
             >
               <option value="">All Claim Statuses</option>
               <option value="Pending">Pending</option>
@@ -500,7 +544,7 @@ export default function AdminDashboard() {
           </div>
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-[#0A101D] text-slate-400 border-b border-slate-800">
+              <thead className="bg-[#0B0C11] text-[#9A9AA8] border-b border-white/[0.08]">
                 <tr>
                   <th className="px-4 py-3 font-semibold">Claim</th>
                   <th className="px-4 py-3 font-semibold">Item</th>
@@ -509,22 +553,22 @@ export default function AdminDashboard() {
                   <th className="px-4 py-3 font-semibold text-right">Admin Review</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-800/60">
+              <tbody className="divide-y divide-white/[0.07]">
                 {claims.map((c) => (
-                  <tr key={c._id} className="hover:bg-slate-900/40">
+                  <tr key={c._id} className="hover:bg-white/[0.03]">
                     <td className="px-4 py-3">
-                      <span className="font-mono font-semibold text-blue-300">{c.claimId}</span>
-                      <p className="text-[11px] text-slate-400 line-clamp-1 max-w-xs">
+                      <span className="font-mono font-semibold text-sky-400">{c.claimId}</span>
+                      <p className="text-[11px] text-[#9A9AA8] line-clamp-1 max-w-xs">
                         {c.verificationDetails}
                       </p>
                     </td>
-                    <td className="px-4 py-3 text-slate-200">
+                    <td className="px-4 py-3 text-[#F5F5F7]">
                       {c.item?.title || '—'}
-                      <p className="text-[11px] text-slate-500 font-mono">{c.item?.itemId}</p>
+                      <p className="text-[11px] text-[#777786] font-mono">{c.item?.itemId}</p>
                     </td>
-                    <td className="px-4 py-3 text-slate-300">
+                    <td className="px-4 py-3 text-[#F5F5F7]">
                       {c.claimant?.name}
-                      <p className="text-[11px] text-slate-500">{c.claimant?.email}</p>
+                      <p className="text-[11px] text-[#777786]">{c.claimant?.email}</p>
                     </td>
                     <td className="px-4 py-3">
                       <StatusBadge value={c.status} kind="claim" />
@@ -543,7 +587,7 @@ export default function AdminDashboard() {
                                 message: `Approve claim ${c.claimId} on behalf of moderation?`,
                               })
                             }
-                            className="rounded-lg border border-blue-500/30 bg-blue-500/10 px-2.5 py-1 text-[11px] text-blue-300 hover:bg-blue-500/20"
+                            className="rounded-lg border border-sky-400/30 bg-sky-500/12 px-2.5 py-1 text-[11px] text-sky-300 hover:bg-sky-500/20"
                           >
                             Approve
                           </button>
@@ -558,7 +602,7 @@ export default function AdminDashboard() {
                                 message: `Reject claim ${c.claimId}?`,
                               })
                             }
-                            className="rounded-lg border border-rose-500/30 bg-rose-500/10 px-2.5 py-1 text-[11px] text-rose-300 hover:bg-rose-500/20"
+                            className="rounded-lg border border-rose-500/30 bg-rose-500/12 px-2.5 py-1 text-[11px] text-rose-200 hover:bg-rose-500/20"
                           >
                             Reject
                           </button>
@@ -573,11 +617,11 @@ export default function AdminDashboard() {
         </div>
       ) : (
         <div className="surface-card rounded-2xl overflow-hidden">
-          <div className="p-4 border-b border-slate-800/80 flex items-center justify-between">
+          <div className="p-4 border-b border-white/[0.08] flex items-center justify-between">
             <select
               value={auditTargetFilter}
               onChange={(e) => setAuditTargetFilter(e.target.value)}
-              className="rounded-xl bg-[#0B1120] border border-slate-800 px-3 py-2 text-xs text-slate-200"
+              className="rounded-lg bg-[#0E0E13] border border-white/10 px-3 py-2 text-xs text-[#F5F5F7]"
             >
               <option value="">All Target Types</option>
               <option value="User">User</option>
@@ -588,7 +632,7 @@ export default function AdminDashboard() {
           </div>
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-[#0A101D] text-slate-400 border-b border-slate-800">
+              <thead className="bg-[#0B0C11] text-[#9A9AA8] border-b border-white/[0.08]">
                 <tr>
                   <th className="px-4 py-3 font-semibold">Timestamp</th>
                   <th className="px-4 py-3 font-semibold">Action</th>
@@ -596,16 +640,17 @@ export default function AdminDashboard() {
                   <th className="px-4 py-3 font-semibold">Target</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-800/60">
+              <tbody className="divide-y divide-white/[0.07]">
                 {auditLogs.map((log) => (
-                  <tr key={log._id} className="hover:bg-slate-900/40">
-                    <td className="px-4 py-3 text-slate-400 whitespace-nowrap">
+                  <tr key={log._id} className="hover:bg-white/[0.03]">
+                    <td className="px-4 py-3 font-mono text-[#777786] whitespace-nowrap">
                       {formatDateTime(log.timestamp)}
                     </td>
-                    <td className="px-4 py-3 font-mono text-blue-300">{log.action}</td>
-                    <td className="px-4 py-3 text-slate-300">{log.actorEmail}</td>
-                    <td className="px-4 py-3 text-slate-400">
-                      {log.targetType}: <span className="font-mono text-slate-200">{log.targetId || '—'}</span>
+                    <td className="px-4 py-3 font-mono text-[#D4A853]">{log.action}</td>
+                    <td className="px-4 py-3 text-[#F5F5F7]">{log.actorEmail}</td>
+                    <td className="px-4 py-3 text-[#9A9AA8]">
+                      {log.targetType}:{' '}
+                      <span className="font-mono text-[#F5F5F7]">{log.targetId || '—'}</span>
                     </td>
                   </tr>
                 ))}

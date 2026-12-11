@@ -2,9 +2,9 @@ import { Navigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 
 export const FullPageLoader = ({ label = 'Verifying session...' }) => (
-  <div className="min-h-screen bg-[#070B14] flex flex-col items-center justify-center gap-3 text-slate-300">
-    <div className="h-9 w-9 rounded-full border-2 border-slate-800 border-t-blue-500 animate-spin" />
-    <p className="text-sm text-slate-400">{label}</p>
+  <div className="min-h-screen bg-[#070709] flex flex-col items-center justify-center gap-3 text-[#F5F5F7]">
+    <div className="h-9 w-9 rounded-full border-2 border-white/15 border-t-sky-400 animate-spin" />
+    <p className="text-xs font-mono uppercase tracking-widest text-[#9A9AA8]">{label}</p>
   </div>
 );
 

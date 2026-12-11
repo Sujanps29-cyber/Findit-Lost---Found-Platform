@@ -36,12 +36,15 @@ export default function ReportFound() {
     >
       {createdItem ? (
         <div className="surface-card rounded-2xl p-8 max-w-2xl mx-auto text-center">
-          <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-500/10 border border-emerald-500/25 text-emerald-400">
+          <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-500/12 border border-emerald-400/30 text-emerald-300">
             <CheckCircle2 className="h-6 w-6" />
           </div>
-          <h2 className="text-xl font-bold text-slate-50">Found Item Report Published</h2>
-          <p className="mt-2 text-sm text-slate-400">
-            Reference ID <span className="font-mono text-blue-300">{createdItem.itemId}</span> has
+          <h2 className="font-display text-2xl font-medium text-[#F5F5F7]">
+            Found Item Report Published
+          </h2>
+          <p className="mt-2 text-sm text-[#9A9AA8]">
+            Reference ID{' '}
+            <span className="font-mono font-semibold text-sky-400">{createdItem.itemId}</span> has
             been saved. Distinguishing details remain hidden to verify true claimants.
           </p>
           <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
@@ -62,9 +65,9 @@ export default function ReportFound() {
         </div>
       ) : (
         <div className="surface-card rounded-2xl p-6 sm:p-8 max-w-4xl">
-          <div className="mb-6 flex items-start gap-3 rounded-xl border border-blue-500/20 bg-blue-500/[0.06] p-4">
-            <ShieldCheck className="h-5 w-5 text-blue-400 shrink-0 mt-0.5" />
-            <p className="text-xs text-slate-300 leading-relaxed">
+          <div className="mb-6 flex items-start gap-3 rounded-xl border border-sky-400/25 bg-sky-500/[0.07] p-4">
+            <ShieldCheck className="h-5 w-5 text-sky-400 shrink-0 mt-0.5" />
+            <p className="text-xs text-[#F5F5F7]/85 leading-relaxed">
               Distinguishing details entered below are withheld from public listings so only the
               genuine owner can verify them when submitting a claim.
             </p>
